@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>{{ worker.username }}</h1>
+      <p class="page-subtitle">Worker details</p>
+    </div>
+    <a href="{% url 'catalog:worker-list' %}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to workers
+    </a>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-header">
+      <div class="detail-avatar">{{ worker.username|slice:":1"|upper }}</div>
+      <div>
+        <div style="font-weight:600; font-size:16px">{{ worker.first_name }} {{ worker.last_name }}</div>
+        <div class="text-muted" style="font-size:13px">{{ worker.position }}</div>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-field">
+        <div class="label">Email</div>
+        <div class="value">{{ worker.email|default:"—" }}</div>
+      </div>
+      <div class="detail-field">
+        <div class="label">First name</div>
+        <div class="value">{{ worker.first_name|default:"—" }}</div>
+      </div>
+      <div class="detail-field">
+        <div class="label">Last name</div>
+        <div class="value">{{ worker.last_name|default:"—" }}</div>
+      </div>
+      <div class="detail-field">
+        <div class="label">Position</div>
+        <div class="value">{{ worker.position|default:"—" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3 class="mb-3" style="font-size:16px">Tasks</h3>
+    {% for task in worker.tasks.all %}
+      <div class="related-list-item">
+        <span><i class="bi bi-list-task text-muted"></i> {{ task }}</span>
+        <span class="badge-soft badge-neutral">{{ task.task_type }}</span>
+      </div>
+    {% empty %}
+      <p class="text-muted mb-0">No tasks yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

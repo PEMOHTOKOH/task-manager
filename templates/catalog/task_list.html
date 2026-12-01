@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Tasks</h1>
+      <p class="page-subtitle">All tasks in the system</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'catalog:task-create' %}">
+      <i class="bi bi-plus-lg"></i> New task
+    </a>
+  </div>
+
+  <div class="toolbar">
+    <form method="get" class="d-flex flex-wrap align-items-end gap-2">
+      {{ search_form|crispy }}
+      <button class="btn btn-secondary" type="submit">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+
+  {% if task_list %}
+    <div class="table-wrap">
+      <table class="table">
+        <tr>
+          <th>Task Name</th>
+          <th>Assignees</th>
+          <th style="width:110px">Actions</th>
+        </tr>
+        {% for task in task_list %}
+          <tr>
+            <td>
+              <a href="{% url 'catalog:task-detail' task.id %}">{{ task.name }}</a>
+            </td>
+            <td class="text-muted">
+              {% for worker in task.assignees.all %}
+                {{ worker.username }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+                No assignees
+              {% endfor %}
+            </td>
+            <td>
+              <div class="row-actions">
+                <a href="{% url 'catalog:task-update' task.id %}" class="btn-sm-icon" title="Update">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <a href="{% url 'catalog:task-delete' task.id %}" class="btn-sm-icon danger" title="Delete">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        No tasks found.
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

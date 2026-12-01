@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>Home page</title>
+{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Task Manager</h1>
+      <p class="page-subtitle">Overview of your work</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon"><i class="bi bi-list-task"></i></div>
+    <div class="stat-text">
+      {% if uncompleted_tasks %}
+        You have <strong>{{ uncompleted_tasks }}</strong> task{{ uncompleted_tasks|pluralize }} to do.
+      {% else %}
+        <strong>All caught up</strong> — you don't have any tasks left.
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-end">
+      {{ filter_form }}
+      <button class="btn btn-primary" type="submit">
+        <i class="bi bi-funnel"></i> Filter
+      </button>
+      <a href="{% url 'catalog:index' %}" class="btn btn-secondary">
+        Reset
+      </a>
+    </form>
+  </div>
+
+  {% if tasks %}
+    <div class="table-wrap">
+      <table class="table">
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Deadline</th>
+          <th>Type</th>
+          <th>Priority</th>
+          <th>Done</th>
+        </tr>
+        {% for task in tasks %}
+          <tr>
+            <td>{{ task.name }}</td>
+            <td class="text-muted">{{ task.description }}</td>
+            <td>{{ task.deadline }}</td>
+            <td><span class="badge-soft badge-neutral">{{ task.task_type }}</span></td>
+            <td>
+              <span class="badge-soft
+                {% if task.priority == 'high' or task.priority == 'urgent' %}badge-priority-high
+                {% elif task.priority == 'medium' %}badge-priority-medium
+                {% else %}badge-priority-low{% endif %}">
+                {{ task.get_priority_display }}
+              </span>
+            </td>
+            <td>
+              <form action="{% url 'catalog:task-toggle-complete' task.pk %}" method="post" class="mb-0">
+                {% csrf_token %}
+                <input
+                    class="status-check"
+                    type="checkbox"
+                    {% if task.is_completed %}checked{% endif %}
+                    onchange="this.form.submit()"
+                >
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        No tasks found.
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

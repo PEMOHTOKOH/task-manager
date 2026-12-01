@@ -1,0 +1,46 @@
+<aside class="sidebar-panel">
+  <div class="sidebar-brand">
+    <i class="bi bi-kanban-fill"></i>
+    <span>Task Manager</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="{% url 'catalog:index' %}"
+       class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+      <i class="bi bi-house"></i> Home
+    </a>
+    <a href="{% url 'catalog:worker-list' %}"
+       class="nav-link {% if 'worker' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-people"></i> Workers
+    </a>
+    <a href="{% url 'catalog:position-list' %}"
+       class="nav-link {% if 'position' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-briefcase"></i> Positions
+    </a>
+    <a href="{% url 'catalog:task-list' %}"
+       class="nav-link {% if 'task' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-list-check"></i> Tasks
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    {% if user.is_authenticated %}
+      <div class="sidebar-user">
+        <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ user.username }}</div>
+          <form action="{% url 'logout' %}" method="post" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+              Logout <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <a href="{% url 'login' %}" class="nav-link">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+      </a>
+    {% endif %}
+  </div>
+</aside>

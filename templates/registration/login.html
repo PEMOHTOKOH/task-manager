@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-icon"><i class="bi bi-person-lock"></i></div>
+      <h1>Sign in</h1>
+      {% if form.errors %}
+        <div class="alert-error">Invalid credentials</div>
+      {% endif %}
+      <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-100 mt-2" type="submit">Sign in</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

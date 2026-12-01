@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Workers</h1>
+      <p class="page-subtitle">All employees in the system</p>
+    </div>
+    {% if perms.catalog.add_worker %}
+      <a class="btn btn-primary" href="{% url 'catalog:workers-create' %}">
+        <i class="bi bi-plus-lg"></i> New worker
+      </a>
+    {% endif %}
+  </div>
+
+  {% if worker_list %}
+    <div class="table-wrap">
+      <table class="table">
+        <tr>
+          <th style="width:70px">ID</th>
+          <th>Username</th>
+          <th style="width:110px">Actions</th>
+        </tr>
+        {% for worker in worker_list %}
+          <tr>
+            <td class="text-muted">{{ worker.id }}</td>
+            <td>
+              <a href="{% url 'catalog:worker-detail' worker.id %}">{{ worker.username }}</a>
+            </td>
+            <td>
+              <div class="row-actions">
+                {% if perms.catalog.change_worker %}
+                  <a href="{% url 'catalog:workers-update' worker.id %}" class="btn-sm-icon" title="Update">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                {% endif %}
+                {% if perms.catalog.delete_worker %}
+                  <a href="{% url 'catalog:workers-delete' worker.id %}" class="btn-sm-icon danger" title="Delete">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% else %}
+    <div class="table-wrap">
+      <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        No workers found.
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
