@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
 
 from .models import Position, Worker, TaskType, Task
 
@@ -16,7 +17,12 @@ class TaskTypeAdmin(admin.ModelAdmin):
 
 
 @admin.register(Worker)
-class WorkerAdmin(admin.ModelAdmin):
+class WorkerAdmin(UserAdmin):
+    fieldsets = (*UserAdmin.fieldsets, ("Employment", {"fields": ("position",)}))
+    add_fieldsets = (
+        *UserAdmin.add_fieldsets,
+        ("Employment", {"fields": ("position",)}),
+    )
     list_display = (
         "username",
         "first_name",

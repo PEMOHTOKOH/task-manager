@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.urls import reverse
 
 
 class Position(models.Model):
@@ -16,12 +17,15 @@ class Position(models.Model):
 class Worker(AbstractUser):
     position = models.ForeignKey(
         Position,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True
+        on_delete=models.PROTECT,
     )
+    REQUIRED_FIELDS = [*AbstractUser.REQUIRED_FIELDS, "position"]
+
     class Meta:
         ordering = ('first_name',)
+
+    def get_absolute_url(self):
+        return reverse("catalog:worker-detail", args=[self.id])
 
 
 class TaskType(models.Model):
@@ -37,12 +41,11 @@ class TaskType(models.Model):
 
 class Task(models.Model):
 
-
     class PriorityChoices(models.TextChoices):
-        URGENT = "Urgent", "Urgent"
-        HIGH = "High", "High"
-        MEDIUM = "Medium", "Medium"
-        LOW = "Low", "Low"
+        LOW = "low", "Low"
+        MEDIUM = "medium", "Medium"
+        HIGH = "high", "High"
+        URGENT = "urgent", "Urgent"
 
 
     name = models.CharField(max_length=100)
@@ -52,6 +55,7 @@ class Task(models.Model):
 
     priority = models.CharField(
         max_length=10,
+
         choices=PriorityChoices,
         default=PriorityChoices.MEDIUM,
     )
@@ -63,7 +67,8 @@ class Task(models.Model):
     )
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
-        related_name='tasks'
+        related_name='tasks',
+        blank=True,
     )
 
     class Meta:
