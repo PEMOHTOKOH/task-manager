@@ -1,0 +1,5 @@
+Django==6.0.6
+django-debug-toolbar==7.0.0
+django-crispy-forms==2.6
+crispy-bootstrap4==2026.2
+tzdata==2026.2

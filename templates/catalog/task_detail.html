@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>{{ task.name }}</h1>
+      <p class="page-subtitle">Task details</p>
+    </div>
+    <a href="{% url 'catalog:task-list' %}" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to tasks
+    </a>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-grid">
+      <div class="detail-field">
+        <div class="label">Description</div>
+        <div class="value">{{ task.description|default:"—" }}</div>
+      </div>
+      <div class="detail-field">
+        <div class="label">Deadline</div>
+        <div class="value">{{ task.deadline }}</div>
+      </div>
+      <div class="detail-field">
+        <div class="label">Status</div>
+        <div class="value">
+          {% if task.is_completed %}
+            <span class="badge-soft badge-priority-low"><i class="bi bi-check-circle"></i> Completed</span>
+          {% else %}
+            <span class="badge-soft badge-priority-medium"><i class="bi bi-clock"></i> In progress</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3 class="mb-3" style="font-size:16px">Workers assigned</h3>
+    {% for worker in task.assignees.all %}
+      <div class="related-list-item">
+        <span><i class="bi bi-person text-muted"></i> {{ worker }}</span>
+      </div>
+    {% empty %}
+      <p class="text-muted mb-0">No assignees yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
