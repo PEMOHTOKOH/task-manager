@@ -18,11 +18,12 @@ class Worker(AbstractUser):
     position = models.ForeignKey(
         Position,
         on_delete=models.PROTECT,
+        null=True,
+        blank=True,
     )
-    REQUIRED_FIELDS = [*AbstractUser.REQUIRED_FIELDS, "position"]
 
     class Meta:
-        ordering = ('first_name',)
+        ordering = ("username",)
 
     def get_absolute_url(self):
         return reverse("catalog:worker-detail", args=[self.id])
@@ -33,7 +34,6 @@ class TaskType(models.Model):
 
     def __str__(self):
         return self.name
-
 
     class Meta:
         ordering = ('name',)
@@ -47,7 +47,6 @@ class Task(models.Model):
         HIGH = "high", "High"
         URGENT = "urgent", "Urgent"
 
-
     name = models.CharField(max_length=100)
     description = models.TextField()
     deadline = models.DateField()
@@ -55,15 +54,21 @@ class Task(models.Model):
 
     priority = models.CharField(
         max_length=10,
-
         choices=PriorityChoices,
         default=PriorityChoices.MEDIUM,
     )
 
     task_type = models.ForeignKey(
         TaskType,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='tasks'
+    )
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        editable=False,
+        related_name="created_tasks",
     )
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,

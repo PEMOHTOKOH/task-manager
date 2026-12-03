@@ -43,12 +43,16 @@
             </td>
             <td>
               <div class="row-actions">
-                <a href="{% url 'catalog:task-update' task.id %}" class="btn-sm-icon" title="Update">
-                  <i class="bi bi-pencil"></i>
-                </a>
-                <a href="{% url 'catalog:task-delete' task.id %}" class="btn-sm-icon danger" title="Delete">
-                  <i class="bi bi-trash"></i>
-                </a>
+                {% if task.created_by_id == user.pk or perms.catalog.change_task %}
+                  <a href="{% url 'catalog:task-update' task.id %}" class="btn-sm-icon" title="Update">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                {% endif %}
+                {% if task.created_by_id == user.pk or perms.catalog.delete_task %}
+                  <a href="{% url 'catalog:task-delete' task.id %}" class="btn-sm-icon danger" title="Delete">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                {% endif %}
               </div>
             </td>
           </tr>

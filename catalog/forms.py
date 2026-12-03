@@ -2,13 +2,15 @@ from django.contrib.auth.forms import UserCreationForm
 from django.forms import ModelForm
 from django import forms
 
-from catalog.models import Worker, Task, TaskType
+from catalog.models import Task, TaskType, Worker
 
 
 class WorkerCreationForm(UserCreationForm):
     class Meta(UserCreationForm.Meta):
         model = Worker
-        fields = UserCreationForm.Meta.fields + ("first_name", "last_name", "email", "position")
+        fields = UserCreationForm.Meta.fields + (
+            "first_name", "last_name", "email", "position",
+        )
 
 
 class TaskCreationForm(ModelForm):
@@ -33,6 +35,7 @@ class TaskSearchForm(forms.Form):
             "placeholder": "Search by name..."}
         ),
     )
+
 
 class TaskFilterForm(forms.Form):
     STATUS_CHOICES = (

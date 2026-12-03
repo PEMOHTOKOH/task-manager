@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Delete {{ object.name }}?</h1>
+  {% if protected %}
+    <p role="alert">This entry is in use and cannot be deleted.</p>
+    <a class="btn btn-secondary" href="{% url list_route %}">Back</a>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Delete</button>
+      <a class="btn btn-secondary" href="{% url list_route %}">Cancel</a>
+    </form>
+  {% endif %}
+{% endblock %}

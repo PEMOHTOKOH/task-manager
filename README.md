@@ -2,20 +2,57 @@
 
 A Django application for creating, assigning and completing team tasks.
 
-## Run locally on Windows
+## Run locally
 
-Use Python 3.12 or newer.
+Use Python 3.12 or newer. Generate a new development secret for your shell.
+Keep the secret out of version control.
+
+### Windows PowerShell
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py shell -c "from catalog.models import Position; p, created = Position.objects.get_or_create(name='Developer'); print(p.pk)"
-.\.venv\Scripts\python.exe manage.py createsuperuser
-.\.venv\Scripts\python.exe manage.py runserver
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+$env:DJANGO_SECRET_KEY = python -c "import secrets; print(secrets.token_urlsafe(48))"
+$env:DJANGO_DEBUG = "1"
 ```
 
-When creating the superuser, enter the position ID printed by the previous command.
-Open http://127.0.0.1:8000/admin/ to add at least one task type and create employee accounts. Open http://127.0.0.1:8000/catalog/ for the task dashboard.
+### POSIX shells
 
-To run the tests, use `.\.venv\Scripts\python.exe manage.py test` after installing the dependencies.
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export DJANGO_DEBUG=1
+```
+
+### Initialize and start
+
+```sh
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/catalog/ and sign in. Add a task type from the
+**Task types** page and create employee accounts from **Workers** or Django admin.
+Positions are optional. Existing position assignments, including the old
+Unspecified entry, are preserved when upgrading.
+
+Any signed-in employee can view and create tasks. Authors and users with the
+applicable Django permission can edit or delete tasks. Only current assignees
+can change completion status. Older tasks have no recorded author, so editing
+and deleting them requires the applicable Django permission. Staff with the
+applicable catalog permission can manage positions and task types.
+
+For deployment, provide a persistent secret from the environment, leave
+`DJANGO_DEBUG` unset and set `DJANGO_ALLOWED_HOSTS` to a comma-separated list.
+
+## Checks
+
+```sh
+python manage.py test
+python -m pip install flake8
+python -m flake8
+```

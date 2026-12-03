@@ -17,6 +17,10 @@
        class="nav-link {% if 'position' in request.resolver_match.url_name %}active{% endif %}">
       <i class="bi bi-briefcase"></i> Positions
     </a>
+    <a href="{% url 'catalog:task-type-list' %}"
+       class="nav-link {% if 'task-type' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="bi bi-tags"></i> Task types
+    </a>
     <a href="{% url 'catalog:task-list' %}"
        class="nav-link {% if 'task' in request.resolver_match.url_name %}active{% endif %}">
       <i class="bi bi-list-check"></i> Tasks
